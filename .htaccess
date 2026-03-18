@@ -1,0 +1,33 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /furniture_site/
+
+    # Redirect /product/slug to product.php?slug=slug
+    RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
+
+    # Redirect /category/slug to shop.php?category=slug
+    RewriteRule ^category/([a-z0-9-]+)/?$ shop.php?category=$1 [L,QSA]
+
+    # 404 handler
+    ErrorDocument 404 /furniture_site/404.php
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Protect config files
+<FilesMatch "^(config|database)">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Protect uploads from PHP execution
+# <Directory "uploads">
+#     php_flag engine off
+# </Directory>
